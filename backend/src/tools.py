@@ -276,7 +276,7 @@ Always call this first when summarizing a meeting.
 @tool
 def search_cross_meeting(
     query: str,
-    speaker: Optional[str] = None,
+    speaker: str = "",
     n_results: int = 8,
 ) -> str:
     """
@@ -290,11 +290,15 @@ n_results: number of results (max 15).
     n_results = min(n_results, 15)
 
     try:
-        results = query_utterances(
+        kwargs = dict(
             query_text=query,
             n_results=n_results,
-            speaker=speaker,
         )
+
+        if speaker:
+            kwargs["speaker"] = speaker
+
+        results = query_utterances(**kwargs)
 
         return _format_chroma_results(results)
 
