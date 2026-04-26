@@ -1,0 +1,12 @@
+__pycache__/
+venv/
+.env
+*.db
+*.sqlite
+*.sqlite3
+chroma_store/
+*.parquet
+logs/
+*.log
+.ipynb_checkpoints/
+.cache/

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetingBank — AI Summarizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon">🗂️</div>
+      <div>
+        <div class="brand-name">MeetingBank</div>
+        <div class="brand-tag">AI Meeting Intelligence</div>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Connecting...</span>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" id="tabInfoBtn" onclick="switchTab('info')">📋 Browse</button>
+        <button class="tab-btn"        id="tabChatBtn" onclick="switchTab('chat')">💬 Chat</button>
+      </div>
+
+      <!-- INFO TAB -->
+      <div class="tab-panel active" id="tabInfo">
+        <div class="s-label">Meetings</div>
+        <input type="text" class="search-input" id="infoSearch" placeholder="Search by ID or date..." oninput="filterInfoMeetings()" />
+        <div class="meetings-count" id="infoCount">Loading...</div>
+        <div class="meetings-list" id="infoMeetingsList">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <!-- CHAT TAB -->
+      <div class="tab-panel" id="tabChat">
+        <div class="s-label">Mode</div>
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="modeSingle" onclick="setMode('single')">🎯 Single</button>
+          <button class="mode-btn"        id="modeCross"  onclick="setMode('cross')">🌐 Cross</button>
+        </div>
+        <div class="divider"></div>
+        <div class="s-label">Select Meeting</div>
+        <input type="text" class="search-input" id="chatSearch" placeholder="Search meetings..." oninput="filterChatMeetings()" />
+        <div id="crossModeNotice" class="cross-notice hidden">🌐 Querying across all meetings</div>
+        <div class="meetings-list" id="chatMeetingsList"></div>
+      </div>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main class="main-panel">
+
+      <!-- Context bar -->
+      <div class="context-bar">
+        <div class="context-info">
+          <div class="context-icon" id="contextIcon">💬</div>
+          <div>
+            <div class="context-title" id="mainTitle">Select a meeting to begin</div>
+            <div class="context-meta"  id="mainSub">Choose from the sidebar, then ask anything</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div class="context-pills" id="contextPills"></div>
+          <button class="clear-btn" onclick="clearChat()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Topics bar -->
+      <div class="topics-bar hidden" id="topicsSection">
+        <div class="topics-header" onclick="toggleTopics()">
+          <span id="topicsTitle">📋 Topics</span>
+          <span class="topics-chevron" id="topicsChevron">▼</span>
+        </div>
+        <div class="topics-list" id="topicsList"></div>
+      </div>
+
+      <!-- Chat area -->
+      <div class="chat-area">
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-empty" id="chatEmpty">
+            <div class="chat-empty-icon">🗂️</div>
+            <div class="chat-empty-title">Start a conversation</div>
+            <div class="chat-empty-sub">Select a meeting from the sidebar, then ask about decisions, action items, speakers, or topics.</div>
+          </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="bottom-bar">
+          <div class="examples-row">
+            <button class="example-chip" onclick="prefillQuery(this)">Summarize this meeting</button>
+            <button class="example-chip" onclick="prefillQuery(this)">Action items?</button>
+            <button class="example-chip" onclick="prefillQuery(this)">Key decisions?</button>
+            <button class="example-chip" onclick="prefillQuery(this)">What did speaker_0 say?</button>
+            <button class="example-chip" onclick="prefillQuery(this)">Follow-up items?</button>
+          </div>
+          <div class="input-row">
+            <input
+              type="text"
+              class="chat-input"
+              id="chatInput"
+              placeholder="Ask about this meeting..."
+              onkeydown="if(event.key==='Enter') sendQuery()"
+            />
+            <button class="send-btn" onclick="sendQuery()" id="sendBtn">➤</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
