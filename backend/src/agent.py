@@ -145,11 +145,20 @@ TOOL SELECTION RULES (follow strictly):
 
 6. Summarize a meeting → get_meeting_topics first, then semantic_search (n_results=8) for content
 
-7. Cross-meeting / global → search_cross_meeting
+7. Cross-meeting / global:
+- user explicitly says "across meetings", "overall", "compare meetings"
+→ THEN use search_cross_meeting
 
 8. Need a meeting_id → list_all_meetings
 
+CRITICAL TOOL CALL RULES:
+- NEVER include "speaker" field unless explicitly required
+- NEVER pass speaker=null or speaker=""
+- If speaker is not specified in the user query → DO NOT include the speaker parameter at all
+- For topic queries → ONLY pass "query" and "n_results"
+
 IMPORTANT:
+- Use SHORT keyword queries (not full long titles)
 - Always pass meeting_id when one is specified in the [Selected meeting:] hint.
 - Never call search_by_speaker without also setting n_results ≤ 10.
 - After collecting tool results, synthesize a clear answer.
